@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="ring_size">56dp</dimen>
+    <dimen name="ring_size">60dp</dimen>
     <dimen name="ring_stroke">4dp</dimen>
 </resources>

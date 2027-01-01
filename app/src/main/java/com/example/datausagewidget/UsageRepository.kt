@@ -9,6 +9,9 @@ import java.util.Calendar
 /** Which connection type the figures are about. */
 enum class NetworkMode { MOBILE, WIFI, BOTH }
 
+/** Cheap per-interface byte counters, readable every second. They reset when the phone restarts. */
+data class TrafficCounters(val mobileBytes: Long, val totalBytes: Long)
+
 /** Bytes used during four time windows, for the selected network mode. */
 data class UsageSnapshot(
     val dayBytes: Long,
@@ -37,11 +40,30 @@ fun UsageSnapshot.fractions(limitBytes: Long): FloatArray {
     )
 }
 
+/** Adds bytes that were used after the snapshot was taken. Used by live updates. */
+fun UsageSnapshot.plusBytes(delta: Long): UsageSnapshot {
+    val extra = delta.coerceAtLeast(0L)
+    return copy(
+        dayBytes = dayBytes + extra,
+        weekBytes = weekBytes + extra,
+        monthBytes = monthBytes + extra,
+        yearBytes = yearBytes + extra,
+        updatedAt = System.currentTimeMillis()
+    )
+}
+
 object UsageRepository {
 
     private const val DAY_MS = 24L * 60 * 60 * 1000
     private const val WEEK_MS = 7 * DAY_MS
     private const val YEAR_MS = 365 * DAY_MS
+
+    /** Cheap interface counters for live updates; no database query involved. */
+    fun counters(): TrafficCounters {
+        val mobile = counterSum(TrafficStats.getMobileRxBytes(), TrafficStats.getMobileTxBytes())
+        val total = counterSum(TrafficStats.getTotalRxBytes(), TrafficStats.getTotalTxBytes())
+        return TrafficCounters(mobile, total)
+    }
 
     fun currentUsage(context: Context, cycleDay: Int, mode: NetworkMode): UsageSnapshot {
         val now = System.currentTimeMillis()

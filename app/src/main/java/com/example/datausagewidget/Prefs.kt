@@ -28,11 +28,19 @@ class Prefs(context: Context) {
             sp.edit().putInt(KEY_NETWORK_MODE, value.ordinal).apply()
         }
 
+    /** Whether the live-update service should run. */
+    var liveUpdates: Boolean
+        get() = sp.getBoolean(KEY_LIVE_UPDATES, false)
+        set(value) {
+            sp.edit().putBoolean(KEY_LIVE_UPDATES, value).apply()
+        }
+
     companion object {
         const val DEFAULT_LIMIT_GB = 10f
         const val DEFAULT_CYCLE_DAY = 1
         private const val KEY_LIMIT_GB = "limit_gb"
         private const val KEY_CYCLE_DAY = "cycle_day"
         private const val KEY_NETWORK_MODE = "network_mode"
+        private const val KEY_LIVE_UPDATES = "live_updates"
     }
 }

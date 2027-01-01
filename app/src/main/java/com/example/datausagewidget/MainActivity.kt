@@ -1,23 +1,30 @@
 package com.example.datausagewidget
 
+import android.Manifest
 import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.RadioGroup
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import kotlin.concurrent.thread
 
-/** Settings screen: what the rings show, the monthly limit, the billing-cycle day and a usage summary. */
+/** Settings screen: what the rings show, the monthly limit, the billing-cycle day, live mode and a usage summary. */
 class MainActivity : Activity() {
 
     private lateinit var prefs: Prefs
     private lateinit var summary: TextView
     private lateinit var summaryPeriod: TextView
     private lateinit var modeGroup: RadioGroup
+    private lateinit var liveSwitch: Switch
     private lateinit var limitInput: EditText
     private lateinit var cycleDayInput: EditText
+    private var suppressSwitchListener = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +34,7 @@ class MainActivity : Activity() {
         summary = findViewById(R.id.summary)
         summaryPeriod = findViewById(R.id.summary_period)
         modeGroup = findViewById(R.id.network_mode_group)
+        liveSwitch = findViewById(R.id.switch_live)
         limitInput = findViewById(R.id.input_limit)
         cycleDayInput = findViewById(R.id.input_cycle_day)
 
@@ -39,7 +47,13 @@ class MainActivity : Activity() {
         )
         limitInput.setText(formatNumber(prefs.limitGb))
         cycleDayInput.setText(prefs.cycleDay.toString())
+        syncSwitch()
 
+        liveSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (suppressSwitchListener) return@setOnCheckedChangeListener
+            prefs.liveUpdates = isChecked
+            if (isChecked) enableLive() else stopLive()
+        }
         findViewById<Button>(R.id.button_save).setOnClickListener { saveSettings() }
         findViewById<Button>(R.id.button_refresh).setOnClickListener { refreshWidget() }
 
@@ -50,6 +64,43 @@ class MainActivity : Activity() {
         super.onStart()
         // Opening the app is also what happens when the widget is tapped, so refresh the widget too.
         thread { DataUsageWidgetProvider.updateAllWidgets(applicationContext) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // The user may have stopped live mode from the notification while the app was in the background.
+        syncSwitch()
+    }
+
+    private fun syncSwitch() {
+        suppressSwitchListener = true
+        liveSwitch.isChecked = prefs.liveUpdates
+        suppressSwitchListener = false
+    }
+
+    private fun enableLive() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
+        } else {
+            startLiveService()
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQUEST_NOTIFICATIONS && liveSwitch.isChecked) {
+            startLiveService()
+        }
+    }
+
+    private fun startLiveService() {
+        startForegroundService(Intent(this, LiveUpdateService::class.java))
+    }
+
+    private fun stopLive() {
+        stopService(Intent(this, LiveUpdateService::class.java))
     }
 
     private fun saveSettings() {
@@ -107,4 +158,8 @@ class MainActivity : Activity() {
     /** "10" instead of "10.0", but keep decimals when they matter. */
     private fun formatNumber(value: Float): String =
         if (value == value.toLong().toFloat()) value.toLong().toString() else value.toString()
+
+    companion object {
+        private const val REQUEST_NOTIFICATIONS = 1001
+    }
 }

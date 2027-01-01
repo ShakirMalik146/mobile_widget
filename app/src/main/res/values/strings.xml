@@ -32,5 +32,13 @@
     <string name="refresh_widget">Refresh widget now</string>
     <string name="invalid_input">Enter a limit between 0.1 and 1000 GB and a start day from 1 to 28.</string>
     <string name="how_to_add">To add the widget: long-press an empty area on your home screen, choose Widgets, then drag Data Usage Widget onto the screen. Tap the widget to open these settings.</string>
-    <string name="permission_note">No permissions are needed. The figures come from Android itself and refresh automatically about every 15 minutes.</string>
+    <string name="permission_note">No permissions are needed for the normal mode. The figures come from Android itself and refresh automatically about every 15 minutes.</string>
+
+    <!-- Live updates -->
+    <string name="live_updates">Live updates</string>
+    <string name="live_note">Live updates keep the widget current while the screen is on, refreshing about every 2 seconds. A small service runs with a permanent notification and uses more battery. Turn it off to save battery.</string>
+    <string name="live_channel_name">Live data usage updates</string>
+    <string name="live_notification_title">Data usage widget</string>
+    <string name="live_notification_text">Live updates are on. Tap Stop to turn them off.</string>
+    <string name="live_stop">Stop</string>
 </resources>

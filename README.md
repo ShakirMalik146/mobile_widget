@@ -3,8 +3,8 @@
 A home-screen widget with four rings in the style of the reference design. Each ring shows,
 as a percentage, how much of the data allowance a period has used: **Day** (orange),
 **Week** (green), **Month** (blue) and **Year** (purple). The rings can show mobile data,
-Wi-Fi or both combined. No root and no runtime permissions are needed. Works on Android 8.0
-and newer.
+Wi-Fi or both combined. Each ring also shows the amount used in GB or MB. No root is needed.
+Works on Android 8.0 and newer.
 
 ## What the rings mean
 
@@ -17,6 +17,17 @@ allowance comes from the monthly limit set in the app:
 | Week  | the last 7 days                     | monthly limit x 7/30 |
 | Month | the current billing cycle           | monthly limit        |
 | Year  | the last 365 days                   | monthly limit x 12   |
+
+## Live updates (optional)
+
+Android does not let a widget refresh continuously on its own. The app therefore has a
+**Live updates** switch. When it is on, a small foreground service reads the phone's interface
+counters about every 2 seconds while the screen is on and adds the difference to a baseline
+taken from Android's usage records. While the screen is off it mostly sleeps.
+
+Live mode shows a permanent notification with a **Stop** button, asks once for permission to
+show notifications, and uses more battery. It is off by default; the normal mode refreshes
+about every 15 minutes and whenever the widget is tapped.
 
 ## Getting it onto a phone (nothing to install on the PC)
 
@@ -59,6 +70,7 @@ app/src/main/java/com/example/datausagewidget/
   UsageRepository.kt          reads usage for the day, week, cycle and year
   WidgetScheduler.kt          periodic 15-minute refresh (WorkManager)
   WidgetUpdateWorker.kt       the background job that performs the refresh
+  LiveUpdateService.kt        optional live mode, updates about every 2 seconds
   Prefs.kt                    stores the limit, cycle day and network mode
   Format.kt                   byte / percent / date formatting
   MainActivity.kt             settings screen

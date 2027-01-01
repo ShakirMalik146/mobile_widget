@@ -23,9 +23,14 @@
                     android:id="@+id/ring_day"
                     style="@style/RingImage"
                     android:contentDescription="@null" />
-                <TextView
-                    android:id="@+id/ring_day_percent"
-                    style="@style/RingPercent" />
+                <LinearLayout style="@style/RingCenter">
+                    <TextView
+                        android:id="@+id/ring_day_percent"
+                        style="@style/RingPercent" />
+                    <TextView
+                        android:id="@+id/ring_day_value"
+                        style="@style/RingValue" />
+                </LinearLayout>
             </FrameLayout>
             <TextView
                 style="@style/RingLabel"
@@ -41,9 +46,14 @@
                     android:id="@+id/ring_week"
                     style="@style/RingImage"
                     android:contentDescription="@null" />
-                <TextView
-                    android:id="@+id/ring_week_percent"
-                    style="@style/RingPercent" />
+                <LinearLayout style="@style/RingCenter">
+                    <TextView
+                        android:id="@+id/ring_week_percent"
+                        style="@style/RingPercent" />
+                    <TextView
+                        android:id="@+id/ring_week_value"
+                        style="@style/RingValue" />
+                </LinearLayout>
             </FrameLayout>
             <TextView
                 style="@style/RingLabel"
@@ -59,9 +69,14 @@
                     android:id="@+id/ring_month"
                     style="@style/RingImage"
                     android:contentDescription="@null" />
-                <TextView
-                    android:id="@+id/ring_month_percent"
-                    style="@style/RingPercent" />
+                <LinearLayout style="@style/RingCenter">
+                    <TextView
+                        android:id="@+id/ring_month_percent"
+                        style="@style/RingPercent" />
+                    <TextView
+                        android:id="@+id/ring_month_value"
+                        style="@style/RingValue" />
+                </LinearLayout>
             </FrameLayout>
             <TextView
                 style="@style/RingLabel"
@@ -77,9 +92,14 @@
                     android:id="@+id/ring_year"
                     style="@style/RingImage"
                     android:contentDescription="@null" />
-                <TextView
-                    android:id="@+id/ring_year_percent"
-                    style="@style/RingPercent" />
+                <LinearLayout style="@style/RingCenter">
+                    <TextView
+                        android:id="@+id/ring_year_percent"
+                        style="@style/RingPercent" />
+                    <TextView
+                        android:id="@+id/ring_year_value"
+                        style="@style/RingValue" />
+                </LinearLayout>
             </FrameLayout>
             <TextView
                 style="@style/RingLabel"

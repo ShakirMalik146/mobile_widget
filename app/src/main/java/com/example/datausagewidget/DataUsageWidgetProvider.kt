@@ -19,7 +19,7 @@ class DataUsageWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         runInBackground {
-            appWidgetIds.forEach { updateWidget(context, appWidgetManager, it) }
+            updateAllWidgets(context)
             WidgetScheduler.schedule(context)
         }
     }
@@ -57,19 +57,31 @@ class DataUsageWidgetProvider : AppWidgetProvider() {
         private val PERCENT_VIEWS = intArrayOf(
             R.id.ring_day_percent, R.id.ring_week_percent, R.id.ring_month_percent, R.id.ring_year_percent
         )
+        private val VALUE_VIEWS = intArrayOf(
+            R.id.ring_day_value, R.id.ring_week_value, R.id.ring_month_value, R.id.ring_year_value
+        )
 
-        /** Recomputes usage and redraws every placed widget. Safe to call from any thread. */
+        /** Recomputes usage from Android's records and redraws every placed widget. Safe from any thread. */
         fun updateAllWidgets(context: Context) {
-            val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(ComponentName(context, DataUsageWidgetProvider::class.java))
-            ids.forEach { updateWidget(context, manager, it) }
-        }
-
-        private fun updateWidget(context: Context, manager: AppWidgetManager, widgetId: Int) {
             val prefs = Prefs(context)
             val snapshot = UsageRepository.currentUsage(context, prefs.cycleDay, prefs.networkMode)
+            pushSnapshot(context, snapshot)
+        }
+
+        /** Draws an already computed snapshot into every placed widget. The live service uses this. */
+        fun pushSnapshot(context: Context, snapshot: UsageSnapshot) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, DataUsageWidgetProvider::class.java))
+            if (ids.isEmpty()) return
+            val views = buildViews(context, snapshot)
+            ids.forEach { manager.updateAppWidget(it, views) }
+        }
+
+        private fun buildViews(context: Context, snapshot: UsageSnapshot): RemoteViews {
+            val prefs = Prefs(context)
             val limitBytes = (prefs.limitGb.toDouble() * 1_000_000_000.0).toLong()
             val fractions = snapshot.fractions(limitBytes)
+            val bytes = longArrayOf(snapshot.dayBytes, snapshot.weekBytes, snapshot.monthBytes, snapshot.yearBytes)
 
             val ringPx = context.resources.getDimensionPixelSize(R.dimen.ring_size)
             val sizePx = min(ringPx, MAX_RING_PX)
@@ -81,9 +93,10 @@ class DataUsageWidgetProvider : AppWidgetProvider() {
                 val ringColor = context.getColor(RING_COLORS[i])
                 views.setImageViewBitmap(RING_VIEWS[i], ringBitmap(fractions[i], ringColor, trackColor, sizePx, strokePx))
                 views.setTextViewText(PERCENT_VIEWS[i], formatPercent(fractions[i]))
+                views.setTextViewText(VALUE_VIEWS[i], formatBytes(bytes[i]))
             }
             views.setOnClickPendingIntent(R.id.widget_root, openAppIntent(context))
-            manager.updateAppWidget(widgetId, views)
+            return views
         }
 
         /** A ring: a grey full circle plus a coloured arc that starts at the top and runs clockwise. */

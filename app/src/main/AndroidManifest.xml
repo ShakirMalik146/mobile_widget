@@ -3,6 +3,10 @@
 
     <!-- Normal permission: granted automatically at install, no prompt. Needed to read usage totals. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- For the optional live-update service and its notification. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -31,6 +35,15 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info" />
         </receiver>
+
+        <service
+            android:name=".LiveUpdateService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the data usage home screen widget current while the user has live updates switched on" />
+        </service>
     </application>
 
 </manifest>

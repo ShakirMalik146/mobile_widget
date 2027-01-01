@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings screen in dark mode. The widget keeps its own fixed colours. -->
+    <color name="text_primary">#ECECEC</color>
+    <color name="text_secondary">#B3B3B3</color>
+    <color name="accent">#64B5F6</color>
+    <color name="window_background">#121212</color>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget: always dark, like the reference design -->
+    <color name="widget_background">#FF0E1117</color>
+    <color name="widget_text">#FFF5F7FA</color>
+    <color name="widget_text_secondary">#CCFFFFFF</color>
+    <color name="ring_track">#FF2A2F3A</color>
+    <color name="ring_day">#FFF5A623</color>
+    <color name="ring_week">#FF2ECC71</color>
+    <color name="ring_month">#FF3B82F6</color>
+    <color name="ring_year">#FFA855F7</color>
+
+    <!-- Settings screen -->
+    <color name="text_primary">#1B1B1B</color>
+    <color name="text_secondary">#5F6368</color>
+    <color name="accent">#1565C0</color>
+    <color name="window_background">#FAFAFA</color>
+    <color name="ic_launcher_background">#1565C0</color>
+</resources>

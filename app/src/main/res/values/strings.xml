@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Data Usage Widget</string>
+
+    <!-- Widget -->
+    <string name="widget_description">Shows data usage as day, week, month and year rings</string>
+    <string name="period_day">Day</string>
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="period_year">Year</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Data usage widget</string>
+    <string name="summary_loading">Calculating…</string>
+    <string name="summary_day">Today</string>
+    <string name="summary_week">Last 7 days</string>
+    <string name="summary_month">This cycle</string>
+    <string name="summary_year">Last 12 months</string>
+    <string name="summary_line">%1$s: %2$s</string>
+    <string name="summary_with_limit">%1$s of %2$s</string>
+    <string name="period_format">Billing cycle %1$s – %2$s</string>
+    <string name="period_approx">Approximate figures since the phone last restarted</string>
+    <string name="network_mode_label">The rings show</string>
+    <string name="mode_mobile">Mobile data</string>
+    <string name="mode_wifi">Wi-Fi</string>
+    <string name="mode_both">Both</string>
+    <string name="limit_hint">Monthly data limit (GB)</string>
+    <string name="cycle_day_hint">Billing cycle start day (1–28)</string>
+    <string name="percent_note">Each ring shows how much of your data allowance that period has used. The monthly limit is divided by 30 for the day ring, multiplied by 7/30 for the week ring and by 12 for the year ring.</string>
+    <string name="save">Save</string>
+    <string name="saved_toast">Saved. Widget updated.</string>
+    <string name="refresh_widget">Refresh widget now</string>
+    <string name="invalid_input">Enter a limit between 0.1 and 1000 GB and a start day from 1 to 28.</string>
+    <string name="how_to_add">To add the widget: long-press an empty area on your home screen, choose Widgets, then drag Data Usage Widget onto the screen. Tap the widget to open these settings.</string>
+    <string name="permission_note">No permissions are needed. The figures come from Android itself and refresh automatically about every 15 minutes.</string>
+</resources>
